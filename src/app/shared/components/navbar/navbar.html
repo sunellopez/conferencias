@@ -1,0 +1,22 @@
+<p-menubar [model]="items" class="bg-white shadow-md px-4 py-2">
+  <!-- End / avatar y búsqueda -->
+  <ng-template #end>
+    <div class="flex items-center gap-3">
+      <input
+        type="text"
+        pInputText
+        placeholder="Buscar..."
+        class="w-40 px-3 py-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
+      />
+
+      <!-- Menú de usuario -->
+      <p-menu #menu [model]="userMenuItems" [popup]="true"></p-menu>
+      <p-avatar
+        image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png"
+        shape="circle"
+        class="ring-2 ring-blue-400 cursor-pointer"
+        (click)="menu.toggle($event)"
+      ></p-avatar>
+    </div>
+  </ng-template>
+</p-menubar>

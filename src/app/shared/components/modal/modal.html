@@ -1,0 +1,47 @@
+<p-dialog
+  header="Conferencia"
+  [(visible)]="visible"
+  (onHide)="cerrar()"
+  [modal]="true"
+  [closable]="true"
+  [style]="{ width: '25rem' }"
+>
+  @if (conferencia()) {
+  <div>
+    <p class="font-semibold mb-2">{{ conferencia().nombre }}</p>
+    <form [formGroup]="registroForm" (ngSubmit)="registrar()">
+      <div class="mb-3">
+        <label>Nombre</label>
+        <input pInputText formControlName="nombre" class="w-full" />
+        @if(registroForm.controls['nombre'].invalid &&
+        registroForm.controls['nombre'].touched) {
+        <small class="text-red-600"> El nombre es obligatorio. </small>
+        }
+      </div>
+      <div class="mb-3">
+        <label>Correo</label>
+        <input pInputText formControlName="correo" class="w-full" />
+        @if (registroForm.controls['correo'].invalid &&
+        registroForm.controls['correo'].touched) {
+        <small class="text-red-600"> Ingresa un correo válido. </small> }
+      </div>
+      <div class="flex justify-end gap-2 mt-4">
+        <button
+          pButton
+          type="button"
+          label="Cancelar"
+          class="p-button-secondary"
+          (click)="cerrar()"
+        ></button>
+        <button
+          pButton
+          type="submit"
+          label="Registrar"
+          class="p-button-primary"
+          [disabled]="registroForm.invalid"
+        ></button>
+      </div>
+    </form>
+  </div>
+  }
+</p-dialog>

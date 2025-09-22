@@ -1,0 +1,18 @@
+<div class="container mx-auto p-6">
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100">
+      Inscritos a la conferencia
+    </h2>
+
+    <button
+      pButton
+      label="Volver"
+      icon="pi pi-arrow-left"
+      (click)="volver()"
+    ></button>
+  </div>
+
+  <div class="flex justify-center">
+    <app-table class="w-full lg:w-2/3" [data]="inscritos"></app-table>
+  </div>
+</div>

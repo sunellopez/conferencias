@@ -1,0 +1,59 @@
+<div class="container mx-auto p-6">
+  <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-6">
+    📌 Conferencias Disponibles
+  </h2>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    @for (conferencia of conferencias; track $index) {
+    <div
+      class="bg-white dark:bg-gray-800 rounded-xl shadow-lg dark:shadow-gray-700 hover:shadow-2xl dark:hover:shadow-gray-600 transition-shadow duration-300 p-6 flex flex-col justify-between"
+    >
+      <div>
+        <h3
+          class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-2"
+        >
+          {{ conferencia.nombre }}
+        </h3>
+        <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">
+          {{ conferencia.fecha }}
+        </p>
+        <p class="text-gray-700 dark:text-gray-300 mb-4">
+          {{ conferencia.descripcion }}
+        </p>
+        <small class="text-gray-600 dark:text-gray-400 font-medium">
+          Ponente: {{ conferencia.ponente }}
+        </small>
+      </div>
+
+      <div class="mt-6 flex gap-4 mt-1">
+        <!-- Botón Ver más -->
+        <button
+          pButton
+          label="Ver más"
+          icon="pi pi-info-circle"
+          severity="secondary"
+          class="w-full"
+          (click)="verInscritos(conferencia.id)"
+        ></button>
+
+        <!-- Botón Inscribirse -->
+        <button
+          pButton
+          label="Inscribirse"
+          icon="pi pi-user-plus"
+          class="w-full"
+          (click)="abrirModal(conferencia)"
+        ></button>
+      </div>
+    </div>
+    }
+  </div>
+</div>
+
+<app-modal
+  [(visible)]="modalVisible"
+  [conferencia]="conferenciaSeleccionada()"
+  (registroExitoso)="registroExitoso($event)"
+></app-modal>
+
+<p-toast />
