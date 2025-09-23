@@ -4,6 +4,8 @@ import { Table } from 'shared/components/table/table';
 import { Location } from '@angular/common';
 import { ButtonModule } from 'primeng/button';
 import { Conferencia } from 'core/services/conferencia';
+import { LoaderService } from 'core/services/loader-service';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-inscritos-list',
@@ -15,6 +17,7 @@ export class InscritosList {
   private route = inject(ActivatedRoute);
   private location = inject(Location);
   private conferenciasService = inject(Conferencia);
+  public loader = inject(LoaderService);
 
   protected conferenciaId!: number;
   protected inscritos: any[] = [];
@@ -31,7 +34,15 @@ export class InscritosList {
   }
 
   public loadInscritos(id: number) {
-    this.conferenciasService.getInscritos(id).subscribe({
+    this.loader.show();
+
+    this.conferenciasService.getInscritos(id)
+    .pipe(
+      finalize(() => {
+        this.loader.hide();
+      })
+    )
+    .subscribe({
       next: (res) => {
         this.inscritos = res.data;
       },

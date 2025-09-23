@@ -1,2 +1,8 @@
+@if (loader.loading()) {
+<div class="fixed inset-0 flex flex-col items-center justify-center bg-black/30 z-50">
+  <p-progress-spinner ariaLabel="loading" strokeWidth="4"></p-progress-spinner>
+  <p class="mt-4 text-white text-lg">Cargando...</p>
+</div>
+}
 <app-navbar></app-navbar>
 <router-outlet />

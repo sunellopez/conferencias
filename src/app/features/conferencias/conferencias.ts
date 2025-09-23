@@ -7,6 +7,8 @@ import { Modal } from 'shared/components/modal/modal';
 import { MessageService } from 'primeng/api';
 import { Toast } from 'primeng/toast';
 import { Router } from '@angular/router';
+import { LoaderService } from 'core/services/loader-service';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-conferencias',
@@ -19,6 +21,7 @@ export class Conferencias implements OnInit {
   private messageService = inject(MessageService);
   private conferenciasService = inject(Conferencia);
   private router = inject(Router);
+  public loader = inject(LoaderService);
   
   public conferencias: ConferenciaModel[] = [];
   protected modalVisible = false;
@@ -29,7 +32,15 @@ export class Conferencias implements OnInit {
   }
 
   public loadConferencias() {
-    this.conferenciasService.getConferencias().subscribe({
+    this.loader.show();
+
+    this.conferenciasService.getConferencias()
+    .pipe(
+      finalize(() => {
+        this.loader.hide();
+      })
+    )
+    .subscribe({
       next: (res) => {
         this.conferencias = res.data;
       },
@@ -43,15 +54,23 @@ export class Conferencias implements OnInit {
   }
 
   registroExitoso(data: any) {
+    this.modalVisible = false;
+    this.loader.show();
+
     let params = {
       id_conferencia: data.conferencia().id,
       name: data.nombre,
       email: data.correo,
     }
 
-    this.conferenciasService.registrarUsuario(params).subscribe({
+    this.conferenciasService.registrarUsuario(params)
+    .pipe(
+      finalize(() => {
+        this.loader.hide();
+      })
+    )
+    .subscribe({
       next: (res: any) => {
-        this.modalVisible = false;
         this.messageService.add({severity:'success', summary: 'Éxito', detail: res.message});
       },
       error: (err) => {
@@ -68,8 +87,6 @@ export class Conferencias implements OnInit {
         mensajes.forEach(msg => {
           this.messageService.add({severity:'error', summary:'Error', detail: msg, sticky: true});
         });
-
-        this.modalVisible = true;
       }
     });
   }
