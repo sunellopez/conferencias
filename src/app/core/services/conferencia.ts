@@ -13,7 +13,7 @@ export class Conferencia {
   private http = inject(HttpClient);
 
   getConferencias(): Observable<any> {  
-    return this.http.get<Conferencia[]>(`${this.apiUrl}`);
+    return this.http.get<ConferenciaModel[]>(`${this.apiUrl}`);
   }
 
   getInscritos(conferenciaId: number): Observable<any> {
