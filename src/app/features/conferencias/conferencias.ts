@@ -74,19 +74,39 @@ export class Conferencias implements OnInit {
         this.messageService.add({severity:'success', summary: 'Éxito', detail: res.message});
       },
       error: (err) => {
-        const errors = err.error.errors;
-        let mensajes: string[] = [];
+        // Si hay errores de validación (422)
+        if (err.status === 422 && err.error.errors) {
+          const errors = err.error.errors;
+          let mensajes: string[] = [];
 
-        // Recorre todos los campos y sus errores
-        for (const campo in errors) {
-          if (errors.hasOwnProperty(campo)) {
-            mensajes.push(...errors[campo]); // agrega todos los mensajes
+          for (const campo in errors) {
+            if (errors.hasOwnProperty(campo)) {
+              mensajes.push(...errors[campo]);
+            }
           }
-        }
 
-        mensajes.forEach(msg => {
-          this.messageService.add({severity:'error', summary:'Error', detail: msg, sticky: true});
-        });
+          mensajes.forEach(msg => {
+            this.messageService.add({severity:'error', summary:'Error', detail: msg, sticky: true});
+          });
+        } 
+        // Si es un error de conflicto (409) u otros
+        else if (err.status === 409 || err.error.message) {
+          this.messageService.add({
+            severity: 'error',
+            summary: 'Error',
+            detail: err.error.message || 'Ocurrió un error',
+            sticky: true
+          });
+        } 
+        // Otros errores
+        else {
+          this.messageService.add({
+            severity: 'error',
+            summary: 'Error',
+            detail: 'Ocurrió un error inesperado',
+            sticky: true
+          });
+        }
       }
     });
   }
